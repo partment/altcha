@@ -824,10 +824,12 @@
 		}
 	}
 
-	/** Reset state when navigating back to the page (bfcache) */
-	function onWindowPageshow() {
+	/** Reset state when restoring the page from the bfcache */
+	function onWindowPageshow(ev: PageTransitionEvent) {
 		setDisplay(config.display);
-		reset();
+		if (ev.persisted) {
+			reset();
+		}
 	}
 
 	/** Reposition floating widget on window resize */
